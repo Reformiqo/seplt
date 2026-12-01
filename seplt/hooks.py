@@ -33,6 +33,8 @@ doctype_js = {
     "Subcontracting Inward Order" : "public/js/subcontracting_inward_order.js",
     # Sales Order picker without fully delivered orders (SO1-I150).
     "Production Plan" : "public/js/production_plan.js",
+    # Allocate Sales Order advances on draft invoices only (SO1-I151).
+    "Sales Invoice" : "public/js/sales_invoice.js",
 }
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
