@@ -151,6 +151,49 @@ class TestManufactureGuard(IntegrationTestCase):
 		check_rate_sanity(doc)  # a receipt may legitimately carry any rate
 
 	# ------------------------------------------------------------------
+	# Guard 2 — production rows measured against this entry's consumption
+	# (SO1-I160: a corrupted valuation of 0.01 flagged a correct 1.92)
+	# ------------------------------------------------------------------
+	def test_production_rate_in_line_with_consumption_passes_despite_tiny_history(self):
+		# 25 x 215.35 consumed = 5,383.75; 2,688 produced at 1.92 = 5,160.96.
+		doc = self._entry([self._consumed(rate=215.35, qty=25), self._produced(1.92, qty=2688)])
+		with unittest.mock.patch(
+			"seplt.seplt.validations.manufacture_guard._reference_rate", return_value=0.01
+		):
+			check_rate_sanity(doc)  # must not raise: history says 0.01, the entry says ~2
+
+	def test_line_total_typed_as_rate_is_blocked_against_consumption(self):
+		# MAT-STE-40604 again, now with consumption on the entry: the line total
+		# 20,085.76 typed as the rate for 46,760 pcs against ~20k of material.
+		doc = self._entry([self._consumed(rate=401.72, qty=50), self._produced(20085.76, qty=46760)])
+		with self.assertRaises(frappe.ValidationError) as cm:
+			check_rate_sanity(doc)
+		msg = str(cm.exception)
+		self.assertIn("times the", msg)
+		self.assertIn("of material this entry consumes", msg)
+		self.assertIn("Amount column", msg)
+
+	def test_production_worth_well_above_consumption_warns_but_saves(self):
+		frappe.clear_messages()
+		doc = self._entry([self._consumed(rate=10, qty=10), self._produced(20, qty=100)])  # 2,000 vs 100
+		check_rate_sanity(doc)  # 20x: warns only — must not raise
+		log = " ".join(str(m) for m in (frappe.local.message_log or []))
+		self.assertIn("of material this entry consumes", log)
+
+	def test_additional_costs_count_as_consumption(self):
+		doc = self._entry([self._consumed(rate=1, qty=1), self._produced(150, qty=10)])  # 1,500 vs 1
+		doc.total_additional_costs = 1000  # 1,500 vs 1,001
+		check_rate_sanity(doc)  # must not raise
+
+	def test_consumption_rows_still_checked_against_history(self):
+		doc = self._entry(
+			[self._consumed(rate=self.item_rate * (RATE_BLOCK_MULTIPLE + 500)), self._produced(self.item_rate)]
+		)
+		with self.assertRaises(frappe.ValidationError) as cm:
+			check_rate_sanity(doc)
+		self.assertIn("times the known rate", str(cm.exception))
+
+	# ------------------------------------------------------------------
 	# Wiring
 	# ------------------------------------------------------------------
 	def test_override_field_installed(self):
