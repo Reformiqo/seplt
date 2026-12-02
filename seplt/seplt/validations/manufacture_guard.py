@@ -97,15 +97,31 @@ def _override_allowed(doc) -> bool:
 	return True
 
 
+def _consumed_value(doc) -> float:
+	"""What this entry consumes: its source rows plus its additional costs."""
+	consumed = sum(flt(r.get("basic_amount")) for r in _source_rows(doc))
+	return consumed + flt(doc.get("total_additional_costs"))
+
+
 def check_rate_sanity(doc, method=None):
-	"""Block a rate that is wildly out of line with the item's known value.
+	"""Block a rate that is wildly out of line with what the row should be worth.
 
 	This is what catches a line total typed into the rate column. Runs on
 	validate so the user is stopped at save, before anything is posted.
+
+	A production row is measured against what this entry consumes: its value
+	(rate x qty) should not be many times the value of the material going in.
+	That benchmark comes from the entry itself, so it cannot be thrown off by
+	the item's history -- which the defects these guards exist for have
+	corrupted: zero- and near-zero-valued entries have left some items with a
+	valuation of a paisa or so (SO1-I160: a valuation of 0.01 flagged a correct
+	1.92). The item's known rate is used only for rows with no consumption to
+	compare against: consumption rows, and entries that consume nothing.
 	"""
 	if not _is_manufacture(doc):
 		return
 
+	consumed = _consumed_value(doc)
 	blocked, warned = [], []
 	for row in doc.get("items") or []:
 		# ERPNext may clear basic_rate on a Manufacture roll-up before validate
@@ -115,6 +131,12 @@ def check_rate_sanity(doc, method=None):
 			rate = flt(row.get("basic_amount")) / flt(row.get("qty"))
 		if rate <= 0:
 			continue
+
+		is_production = bool(row.get("t_warehouse") and not row.get("s_warehouse"))
+		if is_production and consumed > 0 and flt(row.get("qty")):
+			_check_against_consumption(row, rate, consumed, blocked, warned)
+			continue
+
 		reference = _reference_rate(row.get("item_code"), row.get("t_warehouse") or row.get("s_warehouse"))
 		if reference <= MIN_REFERENCE_RATE:
 			continue  # no history to compare against — say nothing rather than guess
@@ -139,6 +161,37 @@ def check_rate_sanity(doc, method=None):
 				)
 			)
 
+	_report(blocked, warned)
+
+
+def _fmt(amount) -> str:
+	return frappe.format_value(amount, {"fieldtype": "Currency"})
+
+
+def _check_against_consumption(row, rate, consumed, blocked, warned):
+	"""Measure a production row's value against what the entry consumes."""
+	value = rate * flt(row.get("qty"))
+	multiple = value / consumed
+
+	if multiple >= RATE_BLOCK_MULTIPLE:
+		blocked.append(
+			_("Row #{0}: {1} — rate {2} x qty {3} is worth {4}, {5:,.0f} times the {6} of material "
+			  "this entry consumes. If you meant to enter a line total of {2}, put it in the Amount "
+			  "column instead; the rate would be about {7}.").format(
+				row.idx, row.get("item_code"), _fmt(rate), row.get("qty"), _fmt(value), multiple,
+				_fmt(consumed), _fmt(rate / flt(row.get("qty"))),
+			)
+		)
+	elif multiple >= RATE_WARN_MULTIPLE:
+		warned.append(
+			_("Row #{0}: {1} — rate {2} x qty {3} is worth {4}, {5:,.1f} times the {6} of material "
+			  "this entry consumes. Please confirm.").format(
+				row.idx, row.get("item_code"), _fmt(rate), row.get("qty"), _fmt(value), multiple, _fmt(consumed),
+			)
+		)
+
+
+def _report(blocked, warned):
 	if warned:
 		frappe.msgprint(
 			"<br>".join(warned), title=_("Unusually high rate"), indicator="orange"
