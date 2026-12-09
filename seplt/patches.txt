@@ -7,3 +7,5 @@ seplt.patches.drop_item_orphan_columns
 # Patches added in this section will be executed after doctypes are migrated
 seplt.patches.shrink_item_custom_field_length
 seplt.patches.sync_item_custom_field_db_lengths
+seplt.patches.shrink_item_fields_to_64_batch_2
+seplt.patches.shrink_item_fields_to_64_batch_3
