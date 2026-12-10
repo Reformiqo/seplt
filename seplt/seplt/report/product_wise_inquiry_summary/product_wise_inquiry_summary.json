@@ -1,0 +1,38 @@
+{
+ "add_total_row": 0,
+ "add_translate_data": 0,
+ "columns": [],
+ "creation": "2026-12-10 11:36:18.629821",
+ "disable_prepared_report_automation": 0,
+ "disabled": 0,
+ "docstatus": 0,
+ "doctype": "Report",
+ "doctype_to_sync": [],
+ "filters": [],
+ "idx": 0,
+ "is_standard": "Yes",
+ "json": "{\"filters\": [[\"Opportunity Item\", \"item_code\", \"is\", \"set\", false]], \"fields\": [[\"item_code\", \"Opportunity Item\"], [\"item_group\", \"Opportunity Item\"], [\"status\", \"Opportunity\"], [\"qty\", \"Opportunity Item\"], [\"base_amount\", \"Opportunity Item\"], [\"name\", \"Opportunity\"]], \"order_by\": \"`tabOpportunity`.`modified` desc\", \"add_totals_row\": 1, \"page_length\": 500, \"group_by\": {\"group_by\": \"`tabOpportunity Item`.`item_code`\", \"aggregate_function\": \"sum\", \"aggregate_on\": \"`tabOpportunity Item`.`base_amount`\"}}",
+ "letter_head": null,
+ "modified": "2026-12-10 16:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "Seplt",
+ "name": "Product-wise Inquiry Summary",
+ "owner": "Administrator",
+ "prepared_report": 0,
+ "ref_doctype": "Opportunity",
+ "report_name": "Product-wise Inquiry Summary",
+ "report_type": "Report Builder",
+ "roles": [
+  {
+   "role": "Sales User"
+  },
+  {
+   "role": "Sales Manager"
+  },
+  {
+   "role": "System Manager"
+  }
+ ],
+ "snapshot_report": 0,
+ "timeout": 0
+}

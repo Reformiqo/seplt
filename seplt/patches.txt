@@ -9,3 +9,4 @@ seplt.patches.shrink_item_custom_field_length
 seplt.patches.sync_item_custom_field_db_lengths
 seplt.patches.shrink_item_fields_to_64_batch_2
 seplt.patches.shrink_item_fields_to_64_batch_3
+seplt.patches.v16.setup_crm_module

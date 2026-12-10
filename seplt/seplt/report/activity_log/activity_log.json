@@ -1,0 +1,38 @@
+{
+ "add_total_row": 0,
+ "add_translate_data": 0,
+ "columns": [],
+ "creation": "2026-12-10 11:36:18.638700",
+ "disable_prepared_report_automation": 0,
+ "disabled": 0,
+ "docstatus": 0,
+ "doctype": "Report",
+ "doctype_to_sync": [],
+ "filters": [],
+ "idx": 0,
+ "is_standard": "Yes",
+ "json": "{\"filters\": [[\"Event\", \"status\", \"!=\", \"Cancelled\", false]], \"fields\": [[\"name\", \"Event\"], [\"starts_on\", \"Event\"], [\"subject\", \"Event\"], [\"event_category\", \"Event\"], [\"custom_channel\", \"Event\"], [\"custom_direction\", \"Event\"], [\"custom_outcome\", \"Event\"], [\"status\", \"Event\"], [\"owner\", \"Event\"], [\"reference_doctype\", \"Event Participants\"], [\"reference_docname\", \"Event Participants\"]], \"order_by\": \"`tabEvent`.`starts_on` desc\", \"add_totals_row\": 0, \"page_length\": 500, \"group_by\": null}",
+ "letter_head": null,
+ "modified": "2026-12-10 16:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Seplt",
+ "name": "Activity Log",
+ "owner": "Administrator",
+ "prepared_report": 0,
+ "ref_doctype": "Event",
+ "report_name": "Activity Log",
+ "report_type": "Report Builder",
+ "roles": [
+  {
+   "role": "Sales User"
+  },
+  {
+   "role": "Sales Manager"
+  },
+  {
+   "role": "System Manager"
+  }
+ ],
+ "snapshot_report": 0,
+ "timeout": 0
+}

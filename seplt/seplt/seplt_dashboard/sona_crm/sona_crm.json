@@ -1,0 +1,74 @@
+{
+ "cards": [
+  {
+   "card": "Open Inquiries"
+  },
+  {
+   "card": "Open Inquiry Value"
+  },
+  {
+   "card": "New Leads This Month"
+  },
+  {
+   "card": "Quoted Value This Month"
+  },
+  {
+   "card": "Open Customer Requests"
+  },
+  {
+   "card": "Overdue Customer Requests"
+  },
+  {
+   "card": "Follow-ups Due Today"
+  },
+  {
+   "card": "Overdue Follow-ups"
+  }
+ ],
+ "charts": [
+  {
+   "chart": "Inquiries by Sales Stage",
+   "width": "Half"
+  },
+  {
+   "chart": "Open Inquiries by Territory",
+   "width": "Half"
+  },
+  {
+   "chart": "Inquiries by Item Group",
+   "width": "Half"
+  },
+  {
+   "chart": "Activity by Channel",
+   "width": "Half"
+  },
+  {
+   "chart": "Open Requests by Type",
+   "width": "Half"
+  },
+  {
+   "chart": "Request Response Status",
+   "width": "Half"
+  },
+  {
+   "chart": "Inquiries Trend",
+   "width": "Full"
+  },
+  {
+   "chart": "Quoted Value Trend",
+   "width": "Full"
+  }
+ ],
+ "creation": "2026-12-10 11:36:18.538957",
+ "dashboard_name": "Sona CRM",
+ "docstatus": 0,
+ "doctype": "Dashboard",
+ "idx": 0,
+ "is_default": 0,
+ "is_standard": 1,
+ "modified": "2026-12-10 11:36:18.538957",
+ "modified_by": "Administrator",
+ "module": "Seplt",
+ "name": "Sona CRM",
+ "owner": "Administrator"
+}

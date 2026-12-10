@@ -76,6 +76,8 @@ doctype_js = {
 
 # before_install = "seplt.install.before_install"
 # after_install = "seplt.install.after_install"
+# CRM Module (BRD v1.1): masters, settings, SLAs, notifications. Idempotent.
+after_install = "seplt.crm.setup.setup_crm"
 
 # Creates the Stock-Manager-only override checkbox used by the Manufacture
 # guards. Idempotent, so it is safe to run on every migrate.
@@ -189,6 +191,10 @@ doc_events = {
 			".job_card_summary_multi_workstation.set_rej_percent"
 		),
 	},
+	"Opportunity": {
+		# Opportunity Amount defaults from the item total (CRM reports).
+		"validate": "seplt.crm.opportunity.set_amount_from_items",
+	},
 }
 
 # Scheduled Tasks
@@ -232,6 +238,10 @@ override_whitelisted_methods = {
 # override_doctype_dashboards = {
 # 	"Task": "seplt.task.get_dashboard_data"
 # }
+override_doctype_dashboards = {
+	# Customer requests (Issue) and samples (Stock Entry) on the Opportunity.
+	"Opportunity": "seplt.crm.dashboard.opportunity_dashboard",
+}
 
 # exempt linked doctypes from being automatically cancelled
 #
