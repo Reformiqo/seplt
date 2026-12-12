@@ -55,6 +55,9 @@ Field choices
   process_loss_qty is what ERPNext carries through to the Stock Entry's scrap
   rows; the scrap_items table disagrees with it on half the cards and is empty
   on 3,604 of them.
+* Rej % is Qty. Rejected / Qty. To Manufacture x 100 (SO1-I167), where
+  Qty. To Manufacture is ``Job Card.for_quantity``. It was rejected /
+  (finished + rejected), which only agrees when the card is fully worked.
 * Lot No reads ``Batch.custom_lot_no``. That field is currently empty for every
   Batch on the site, so the column renders blank until SEPL start filling it --
   which is still better than the literal 0 it used to print.
@@ -133,6 +136,14 @@ def get_columns():
 			"label": _("RM Batch No."),
 			"fieldtype": "Data",
 			"width": 200,
+		},
+		{
+			# SO1-I167: the Rej % denominator. Also what the total row's Rej %
+			# reads (daily_production_report.js), so it has to be on every row.
+			"fieldname": "qty_to_manufacture",
+			"label": _("Qty. To Manufacture"),
+			"fieldtype": "Float",
+			"width": 130,
 		},
 		{
 			"fieldname": "production_quantity",
@@ -226,6 +237,7 @@ def get_job_cards(filters):
 			jc.production_item as product_name,
 			jc.operation as opration_name,
 			jc.workstation as machine_no,
+			jc.for_quantity as qty_to_manufacture,
 			jc.total_completed_qty as production_quantity,
 			jc.process_loss_qty as qty_rejected
 		from `tabJob Card` jc
@@ -349,6 +361,11 @@ def get_lot_numbers(finished_batches):
 	return {row.name: row.custom_lot_no for row in rows if row.custom_lot_no}
 
 
+def rejected_percent(rejected, to_manufacture):
+	"""Rej % = Qty. Rejected / Qty. To Manufacture x 100; 0 when nothing was to be made."""
+	return (flt(rejected) / flt(to_manufacture) * 100) if flt(to_manufacture) else 0.0
+
+
 def get_data(filters):
 	job_cards = get_job_cards(filters)
 	if not job_cards:
@@ -360,9 +377,8 @@ def get_data(filters):
 
 	data = []
 	for card in job_cards:
-		produced = flt(card.production_quantity)
+		to_manufacture = flt(card.qty_to_manufacture)
 		rejected = flt(card.qty_rejected)
-		handled = produced + rejected
 
 		fg_batches = finished_batches.get((card.work_order, card.date, card.product_name), [])
 		rm_batches = consumed_batches.get((card.work_order, card.date), [])
@@ -376,9 +392,10 @@ def get_data(filters):
 				"machine_no": card.machine_no,
 				"employee_name": employee_names.get(card.job_card),
 				"rm_batch_no": LIST_SEPARATOR.join(rm_batches),
-				"production_quantity": produced,
+				"qty_to_manufacture": to_manufacture,
+				"production_quantity": flt(card.production_quantity),
 				"qty_rejected": rejected,
-				"rej_": (rejected / handled * 100) if handled else 0.0,
+				"rej_": rejected_percent(rejected, to_manufacture),
 				"final_product_batch_no": LIST_SEPARATOR.join(fg_batches),
 				"lot_no": LIST_SEPARATOR.join(lots),
 				"work_order": card.work_order,

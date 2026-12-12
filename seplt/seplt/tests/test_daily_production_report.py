@@ -20,6 +20,7 @@ from frappe.utils import flt
 from seplt.seplt.report.daily_production_report.daily_production_report import (
 	execute,
 	get_columns,
+	rejected_percent,
 )
 
 # far outside any real SEPL production window, so the seeded card is the only
@@ -142,6 +143,7 @@ class TestDailyProductionReport(IntegrationTestCase):
 	def test_quantity_columns_are_numeric(self):
 		"""They were Data, which made the total row meaningless."""
 		columns = {column["fieldname"]: column for column in get_columns()}
+		self.assertEqual(columns["qty_to_manufacture"]["fieldtype"], "Float")
 		self.assertEqual(columns["production_quantity"]["fieldtype"], "Float")
 		self.assertEqual(columns["qty_rejected"]["fieldtype"], "Float")
 		self.assertEqual(columns["rej_"]["fieldtype"], "Percent")
@@ -174,19 +176,35 @@ class TestDailyProductionReport(IntegrationTestCase):
 		self.assertEqual(row["work_order"], self.source.work_order)
 
 	def test_rejection_percentage_is_computed(self):
-		"""It used to be hard-coded to 0. 10 rejected of 100 handled = 10%."""
+		"""It used to be hard-coded to 0. 10 rejected of 100 to manufacture = 10%."""
 		self.assertAlmostEqual(flt(self.seeded_row()["rej_"]), 10.0, places=4)
 
-	def test_zero_production_does_not_divide_by_zero(self):
-		frappe.db.set_value(
-			"Job Card", self.job_card, {"total_completed_qty": 0, "process_loss_qty": 0}
-		)
+	def test_qty_to_manufacture_is_the_job_card_for_quantity(self):
+		self.assertEqual(flt(self.seeded_row()["qty_to_manufacture"]), 100.0)
+
+	def test_rejection_percentage_is_over_qty_to_manufacture(self):
+		"""SO1-I167: Rej % = Qty. Rejected / Qty. To Manufacture x 100.
+
+		With 60 finished and 10 rejected of 100 to manufacture the old formula,
+		rejected / (finished + rejected), gave 14.29%; the asked-for one is 10%.
+		"""
+		frappe.db.set_value("Job Card", self.job_card, "total_completed_qty", 60)
+		try:
+			self.assertAlmostEqual(flt(self.seeded_row()["rej_"]), 10.0, places=4)
+		finally:
+			frappe.db.set_value("Job Card", self.job_card, "total_completed_qty", 90)
+
+	def test_zero_qty_to_manufacture_does_not_divide_by_zero(self):
+		frappe.db.set_value("Job Card", self.job_card, "for_quantity", 0)
 		try:
 			self.assertEqual(flt(self.seeded_row()["rej_"]), 0.0)
 		finally:
-			frappe.db.set_value(
-				"Job Card", self.job_card, {"total_completed_qty": 90, "process_loss_qty": 10}
-			)
+			frappe.db.set_value("Job Card", self.job_card, "for_quantity", 100)
+
+	def test_rejected_percent(self):
+		self.assertAlmostEqual(rejected_percent(8532, 187201), 4.5577, places=4)
+		self.assertEqual(rejected_percent(5, 0), 0.0)
+		self.assertEqual(rejected_percent(0, None), 0.0)
 
 	# ---- filters -------------------------------------------------------
 
