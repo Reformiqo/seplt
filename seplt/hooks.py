@@ -207,6 +207,11 @@ doc_events = {
 		"validate": "seplt.crm.automation.event_validate",
 		"on_update": "seplt.crm.automation.event_on_update",
 	},
+	# CRM Tracker: a Lead converted to Customer keeps the defaults entered
+	# for it (currency, payment terms, sales owner).
+	"Customer": {
+		"before_insert": "seplt.crm.automation.customer_from_lead",
+	},
 	# CRM Tracker: sending a quotation is logged in the communication log
 	"Quotation": {
 		"on_submit": "seplt.crm.automation.quotation_on_submit",

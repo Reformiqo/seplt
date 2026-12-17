@@ -199,3 +199,33 @@ def opportunity_defaults(doc, method=None):
 		if (not doc.currency or doc.currency == company_currency) and values[currency_field] != doc.currency:
 			doc.currency = values[currency_field]
 			doc.conversion_rate = 0
+
+
+LEAD_TO_CUSTOMER = {
+	# Customer field: Lead field (same-named custom fields are copied by ERPNext)
+	"default_currency": "custom_default_currency",
+	"payment_terms": "custom_default_payment_terms",
+	"account_manager": "lead_owner",
+	"custom_lead_temperature": "custom_lead_temperature",
+	"custom_priority": "custom_priority",
+	"custom_follow_up_cycle_days": "custom_follow_up_cycle_days",
+	"custom_default_incoterm": "custom_default_incoterm",
+	"custom_product_remarks": "custom_product_remarks",
+	"market_segment": "market_segment",
+	"territory": "territory",
+}
+
+
+def customer_from_lead(doc, method=None):
+	"""Customer created from a Lead: carry over the CRM details entered on the
+	Lead that the standard mapping leaves out. Only empty fields are filled."""
+	if not doc.get("lead_name") or not frappe.db.exists("Lead", doc.lead_name):
+		return
+	lead = frappe.db.get_value("Lead", doc.lead_name, list(set(LEAD_TO_CUSTOMER.values())), as_dict=True)
+	meta = frappe.get_meta("Customer")
+	for target, source in LEAD_TO_CUSTOMER.items():
+		value = lead.get(source)
+		if value and meta.has_field(target) and not doc.get(target):
+			if target == "account_manager" and not frappe.db.get_value("User", value, "enabled"):
+				continue
+			doc.set(target, value)

@@ -170,3 +170,18 @@ standard documents, so nothing is stored twice.
 * Import: menu **Import CRM Tracker Excel** on the page (dry run first), or
   `bench --site <site> execute seplt.crm.tracker_import.import_file --kwargs '{"path": "...", "dry_run": 1}'`.
   Re-running matches existing records instead of duplicating them.
+
+### Where the tracker stores what you enter
+
+The tracker has no tables of its own. Every save goes into a standard ERPNext
+document, which you can open from the row's ID link. The same data also shows
+in the standard form, list views and reports.
+
+| Tracker action | Standard document | Fields |
+|---|---|---|
+| New Customer / Lead | **Lead** (+ Contact, created by ERPNext) | Company → company_name, Contact → first_name, Designation → job_title, Phone → mobile_no, Email → email_id, Country / City / State, Market → territory, Segment → market_segment, Source → utm_source, Owner → lead_owner, Status → custom_lead_temperature, Priority → custom_priority, Cycle → custom_follow_up_cycle_days, Currency → custom_default_currency, Incoterm → custom_default_incoterm, Payment Terms → custom_default_payment_terms, Remarks → custom_product_remarks |
+| Lead converted to Customer | **Customer** | Same-named fields are copied by ERPNext. The `customer_from_lead` hook also copies Currency → default_currency, Payment Terms → payment_terms and Owner → account_manager, filling only empty fields |
+| New Inquiry | **Opportunity** + **Opportunity Item** | Date → transaction_date, Stage → sales_stage / status / lost_reasons, Priority, Owner → opportunity_owner, Currency, Incoterm, Payment Terms → payment_terms_template, Destination → named_place, Value → opportunity_amount, Next Follow-up / Next Action / Remarks → custom_*. Product row: item_code, custom_size_specification, qty, uom, rate |
+| Log Interaction | **Event** (Completed) + **ToDo** | Channel / Direction / Outcome / Contact Person / Next Action / Next Follow-up → Event custom_*, Summary → description, Date → starts_on, Customer and Inquiry → event_participants. The follow-up ToDo and the Opportunity's last contact date are set automatically |
+| New Request / Responded | **Issue** (SLA applies) | Type → issue_type, Subject, Priority, Date → opening_date, Customer / Lead, Inquiry → custom_opportunity, Received Via, Committed Date, then Response Date → first_responded_on + status, Responded Via / By, Reply Summary → custom_* |
+| Inline edit, stage change, ✔ done | the same documents | Saved with `doc.save()`, so the standard validations, permissions, version history and hooks all run |
