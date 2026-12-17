@@ -125,3 +125,63 @@ All four reports read standard DocTypes only and split every figure
 | Terms and Conditions template (MOQ, lead time, artwork) | Wording from the client | Terms and Conditions master |
 | Sample GST treatment / expense account | Accounts team (BRD 5.5 #7) | Stock Entry Type *Sample Issue* defaults |
 | Data migration from CRM Tracker 2026 | Workbook not provided | BRD 5.4 import order |
+
+## CRM Tracker – Excel parity (single-page tracker)
+
+The team's `CRM_Tracker_2026.xlsx` workbook is reproduced inside ERPNext, using only
+standard documents, so nothing is stored twice.
+
+| Excel sheet | ERPNext source | Where to work |
+|---|---|---|
+| Customer Master | Lead / Customer (+ Contact) | *Customer Master* |
+| Product Master | Item (custom CRM product fields, *In Scope*) | *Product Master* |
+| Inquiry Tracker | Opportunity + Opportunity Item | *Inquiry Tracker* (inline edit) |
+| Communication Log | Event (Communication Type, Contact, Next Action, Next Follow-up) + emails | *Communication Log* / **Log Interaction** |
+| Request & Response | Issue (Received/Responded via, Committed Date, Reply Summary, target days per Issue Type) | *Request & Response* / **Mark Responded** |
+| Follow-ups | Opportunity next follow-up + open ToDos | *Follow-ups Due* |
+| Dashboard, Daily, Weekly, Monthly MIS, Product Summary, Customer Summary, Customer Drill-Down | calculated live | *CRM Tracker Reports*, Domestic / Export / Total layout |
+
+* Navigation: the sheets are two sections of the **CRM** module's left sidebar, right under Customer:
+  *CRM Tracker* (the six data-entry sheets) and *CRM Tracker Reports* (the seven reports). Each opens
+  `/desk/crm/crm-tracker-sheet/<sheet>`, e.g. `.../inquiries`, `.../weekly`. The sections are added to
+  the site layer of ERPNext's CRM sidebar by `seplt.crm.sidebar.install` (after_migrate, idempotent),
+  so an ERPNext update does not remove them; a System Manager can still rearrange or hide them with
+  the sidebar's *Edit* for everyone.
+* Report view: every report opens with KPI tiles (coloured green / amber / red against target, with
+  ▲▼ change against the previous day / week / month), a *What needs a decision* list with a button
+  per action, and charts (pipeline health, stage / channel / product / customer split, 12-month trend,
+  lost reasons, response on-time rate). Measure tables carry condition colours and a *vs last period*
+  column; category tables a heat tint; report tables pills for stage / status / outcome / market,
+  red-amber-green for days idle, overdue and response time, and data bars on volumes.
+* Drill-down: every tile, table number (Domestic / Export cell included), chart bar, slice and legend
+  entry, and customer / product / request-type name opens the records behind it – the matching sheet
+  filtered to those rows (shown as *Showing only: …* with *Show all* and *Back*), Customer 360, or the
+  ERPNext list (submitted Quotations). Period reports pass their date window to the Communication Log.
+* ⋯ → *Print / Save report as PDF* prints the report without the sidebar and filters.
+* Page: `crm-tracker-sheet` (Sales User, Sales Manager, Support Team, System Manager).
+  Yellow cells are editable (click, change, Enter); blue cells are calculated; red rows need attention.
+* Workspace: **CRM Tracker** (`/app/crm-tracker`) replaces the earlier *Sona CRM* workspace,
+  with shortcuts that open a given sheet or go straight into a dialog.
+* Automation (`seplt/crm/automation.py`): logging an interaction creates/moves the follow-up ToDo and
+  updates the inquiry's last contact, next follow-up and next action; submitting a Quotation logs
+  *Quotation Sent* / *Proforma Invoice Sent*; submitting a Sample Issue stock entry linked to an inquiry
+  logs *Sample Dispatched*; both move the inquiry stage. New inquiries take currency, incoterm,
+  payment terms and priority from the Lead/Customer.
+* Import: menu **Import CRM Tracker Excel** on the page (dry run first), or
+  `bench --site <site> execute seplt.crm.tracker_import.import_file --kwargs '{"path": "...", "dry_run": 1}'`.
+  Re-running matches existing records instead of duplicating them.
+
+### Where the tracker stores what you enter
+
+The tracker has no tables of its own. Every save goes into a standard ERPNext
+document, which you can open from the row's ID link. The same data also shows
+in the standard form, list views and reports.
+
+| Tracker action | Standard document | Fields |
+|---|---|---|
+| New Customer / Lead | **Lead** (+ Contact, created by ERPNext) | Company → company_name, Contact → first_name, Designation → job_title, Phone → mobile_no, Email → email_id, Country / City / State, Market → territory, Segment → market_segment, Source → utm_source, Owner → lead_owner, Status → custom_lead_temperature, Priority → custom_priority, Cycle → custom_follow_up_cycle_days, Currency → custom_default_currency, Incoterm → custom_default_incoterm, Payment Terms → custom_default_payment_terms, Remarks → custom_product_remarks |
+| Lead converted to Customer | **Customer** | Same-named fields are copied by ERPNext. The `customer_from_lead` hook also copies Currency → default_currency, Payment Terms → payment_terms and Owner → account_manager, filling only empty fields |
+| New Inquiry | **Opportunity** + **Opportunity Item** | Date → transaction_date, Stage → sales_stage / status / lost_reasons, Priority, Owner → opportunity_owner, Currency, Incoterm, Payment Terms → payment_terms_template, Destination → named_place, Value → opportunity_amount, Next Follow-up / Next Action / Remarks → custom_*. Product row: item_code, custom_size_specification, qty, uom, rate |
+| Log Interaction | **Event** (Completed) + **ToDo** | Channel / Direction / Outcome / Contact Person / Next Action / Next Follow-up → Event custom_*, Summary → description, Date → starts_on, Customer and Inquiry → event_participants. The follow-up ToDo and the Opportunity's last contact date are set automatically |
+| New Request / Responded | **Issue** (SLA applies) | Type → issue_type, Subject, Priority, Date → opening_date, Customer / Lead, Inquiry → custom_opportunity, Received Via, Committed Date, then Response Date → first_responded_on + status, Responded Via / By, Reply Summary → custom_* |
+| Inline edit, stage change, ✔ done | the same documents | Saved with `doc.save()`, so the standard validations, permissions, version history and hooks all run |
