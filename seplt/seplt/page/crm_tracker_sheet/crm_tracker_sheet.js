@@ -866,7 +866,7 @@ const GRIDS = {
 };
 
 const HELP = {
-	inquiries: __("One row per inquiry. Yellow cells are editable – click, change, press Enter. Changing the Inquiry Stage to a Lost stage declares the inquiry lost with that reason; Order Confirmed marks it converted and offers the Sales Order. Red rows: open inquiries with no contact for more than 10 days."),
+	inquiries: __("One row per inquiry. Light-yellow cells are editable – click, change, press Enter. Changing the Inquiry Stage to a Lost stage declares the inquiry lost with that reason; Order Confirmed marks it converted and offers the Sales Order. Red rows: open inquiries with no contact for more than 10 days."),
 	communications: __("One row per interaction (call, WhatsApp, email, sample, visit). Use <b>Log Interaction</b> – never overwrite an old row. The next follow-up date creates a ToDo automatically and updates the inquiry. Quotations and sample dispatches submitted in ERPNext are logged here automatically."),
 	requests: __("One row per thing the customer asked for. Record the response with ↩ (or type the Response Date). Response time, target and the On Time / Delayed / Overdue verdict calculate themselves; the SLA alerts the owner when a reply is overdue."),
 	followups: __("Your call list: every inquiry or ToDo due up to the selected date. 💬 logs the call and closes the follow-up, ✔ just marks it done. Edit the date to reschedule."),
