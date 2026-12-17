@@ -511,6 +511,7 @@ def get_boot():
 	return {
 		"today": nowdate(),
 		"stages": [{"stage": s, "group": stage_group(s)} for s in ALL_STAGES],
+		"funnel": [{"label": label, "stages": stages} for label, stages in FUNNEL],
 		"channels": _options("Event", "custom_channel"),
 		"directions": _options("Event", "custom_direction"),
 		"outcomes": _options("Event", "custom_outcome"),

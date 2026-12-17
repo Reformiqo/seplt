@@ -147,6 +147,17 @@ standard documents, so nothing is stored twice.
   the site layer of ERPNext's CRM sidebar by `seplt.crm.sidebar.install` (after_migrate, idempotent),
   so an ERPNext update does not remove them; a System Manager can still rearrange or hide them with
   the sidebar's *Edit* for everyone.
+* Report view: every report opens with KPI tiles (coloured green / amber / red against target, with
+  ▲▼ change against the previous day / week / month), a *What needs a decision* list with a button
+  per action, and charts (pipeline health, stage / channel / product / customer split, 12-month trend,
+  lost reasons, response on-time rate). Measure tables carry condition colours and a *vs last period*
+  column; category tables a heat tint; report tables pills for stage / status / outcome / market,
+  red-amber-green for days idle, overdue and response time, and data bars on volumes.
+* Drill-down: every tile, table number (Domestic / Export cell included), chart bar, slice and legend
+  entry, and customer / product / request-type name opens the records behind it – the matching sheet
+  filtered to those rows (shown as *Showing only: …* with *Show all* and *Back*), Customer 360, or the
+  ERPNext list (submitted Quotations). Period reports pass their date window to the Communication Log.
+* ⋯ → *Print / Save report as PDF* prints the report without the sidebar and filters.
 * Page: `crm-tracker-sheet` (Sales User, Sales Manager, Support Team, System Manager).
   Yellow cells are editable (click, change, Enter); blue cells are calculated; red rows need attention.
 * Workspace: **CRM Tracker** (`/app/crm-tracker`) replaces the earlier *Sona CRM* workspace,

@@ -101,3 +101,94 @@
 .crm-tracker .ct-kv td { padding: 5px 12px; border-bottom: 1px solid var(--ct-border); color: var(--ct-text); }
 .crm-tracker .ct-note { font-size: var(--text-xs, 11px); color: var(--ct-muted); padding: 5px 12px; }
 .crm-tracker .ct-report-grid th { cursor: default; }
+
+/* ---------------------------------------------------------------- report view */
+.crm-tracker .ct-report-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin: 4px 0 12px; }
+.crm-tracker .ct-report-head .ct-report-title { margin: 0; font-size: 18px; }
+.crm-tracker .ct-report-meta { color: var(--ct-muted); font-size: var(--text-sm, 13px); }
+
+/* KPI tiles */
+.crm-tracker .ct-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 8px; margin-bottom: 12px; }
+.crm-tracker .ct-tile { background: var(--fg-color, #fff); border: 1px solid var(--ct-border); border-left: 4px solid #c9d1db; border-radius: var(--border-radius-md, 8px); padding: 9px 10px 8px; min-width: 0; }
+.crm-tracker .ct-tile.ct-click { cursor: pointer; }
+.crm-tracker .ct-tile.ct-click:hover { box-shadow: 0 2px 8px rgba(25, 39, 52, 0.08); }
+.crm-tracker .ct-tile-label { font-size: var(--text-xs, 11px); color: var(--ct-muted); text-transform: uppercase; letter-spacing: 0.02em; line-height: 14px; min-height: 28px; }
+.crm-tracker .ct-tile-value { font-size: 22px; font-weight: 600; line-height: 1.25; margin: 3px 0 2px; color: var(--ct-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.crm-tracker .ct-tile-value.ct-tile-long { font-size: 17px; line-height: 1.6; }
+.crm-tracker .ct-tile-foot { font-size: var(--text-xs, 11px); color: var(--ct-muted); min-height: 15px; }
+.crm-tracker .ct-tile-good { border-left-color: #48bb74; background: linear-gradient(90deg, #f3fbf5, var(--fg-color, #fff) 60%); }
+.crm-tracker .ct-tile-good .ct-tile-value { color: #2a7a45; }
+.crm-tracker .ct-tile-warn { border-left-color: #ecb42e; background: linear-gradient(90deg, #fffaec, var(--fg-color, #fff) 60%); }
+.crm-tracker .ct-tile-warn .ct-tile-value { color: #a06a12; }
+.crm-tracker .ct-tile-bad { border-left-color: #e5605e; background: linear-gradient(90deg, #fff4f3, var(--fg-color, #fff) 60%); }
+.crm-tracker .ct-tile-bad .ct-tile-value { color: #c4442f; }
+.crm-tracker .ct-tile-neutral { border-left-color: #4c8ce4; }
+
+/* change vs previous period */
+.crm-tracker .ct-dl { font-weight: 600; white-space: nowrap; }
+.crm-tracker .ct-dl-good { color: #2a7a45; }
+.crm-tracker .ct-dl-bad { color: #c4442f; }
+.crm-tracker .ct-dl-flat { color: var(--ct-muted); }
+.crm-tracker .ct-block td.ct-delta { font-size: var(--text-xs, 11px); white-space: nowrap; }
+
+/* decision strip */
+.crm-tracker .ct-alerts { background: var(--fg-color, #fff); border: 1px solid var(--ct-border); border-radius: var(--border-radius-md, 8px); padding: 8px 12px; margin-bottom: 12px; }
+.crm-tracker .ct-alerts-title { font-weight: 600; font-size: var(--text-sm, 13px); margin-bottom: 4px; }
+.crm-tracker .ct-alert { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 6px; margin: 4px 0; font-size: var(--text-sm, 13px); }
+.crm-tracker .ct-alert-text { flex: 1; }
+.crm-tracker .ct-alert-dot { font-size: 11px; width: 14px; text-align: center; }
+.crm-tracker .ct-alert-bad { background: #fff4f3; } .crm-tracker .ct-alert-bad .ct-alert-dot { color: #e5605e; }
+.crm-tracker .ct-alert-warn { background: #fffaec; } .crm-tracker .ct-alert-warn .ct-alert-dot { color: #ecb42e; }
+.crm-tracker .ct-alert-good { background: #f3fbf5; } .crm-tracker .ct-alert-good .ct-alert-dot { color: #48bb74; font-weight: 700; }
+.crm-tracker .ct-alert-info { background: #f2f7fe; } .crm-tracker .ct-alert-info .ct-alert-dot { color: #4c8ce4; }
+.crm-tracker .ct-alert-btn { white-space: nowrap; }
+
+/* charts */
+.crm-tracker .ct-charts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+.crm-tracker .ct-chart-card { background: var(--fg-color, #fff); border: 1px solid var(--ct-border); border-radius: var(--border-radius-md, 8px); padding: 8px 6px 0; min-width: 0; }
+.crm-tracker .ct-chart-wide { grid-column: span 2; }
+@media (max-width: 1200px) { .crm-tracker .ct-charts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 800px) { .crm-tracker .ct-charts { grid-template-columns: 1fr; } .crm-tracker .ct-chart-wide { grid-column: auto; } }
+.crm-tracker .ct-chart-title { font-weight: 600; font-size: var(--text-sm, 13px); padding: 0 8px; }
+.crm-tracker .ct-chart-title span { font-weight: 400; color: var(--ct-muted); margin-left: 6px; font-size: var(--text-xs, 11px); }
+.crm-tracker .ct-chart .chart-container .title { display: none; }
+
+.crm-tracker .ct-detail-head { font-weight: 600; color: var(--ct-muted); text-transform: uppercase; font-size: var(--text-xs, 11px); letter-spacing: 0.05em; margin: 6px 0 8px; border-top: 1px solid var(--ct-border); padding-top: 10px; }
+
+/* condition colours in report tables */
+.crm-tracker .ct-block tr.ct-zero td { color: var(--text-light, #b0b0b0); }
+.crm-tracker .ct-block tr.ct-st-good td:nth-child(4) { background: #eaf7ee !important; color: #2a7a45; }
+.crm-tracker .ct-block tr.ct-st-warn td:nth-child(4) { background: #fff6dc !important; color: #a06a12; }
+.crm-tracker .ct-grid td.ct-c-bad { background: #fff0ef !important; color: #c4442f; font-weight: 600; }
+.crm-tracker .ct-grid td.ct-c-warn { background: #fff8e3 !important; color: #a06a12; font-weight: 500; }
+.crm-tracker .ct-grid td.ct-c-good { color: #2a7a45; }
+.crm-tracker .ct-pill { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 11px; font-weight: 500; line-height: 17px; white-space: nowrap; }
+.crm-tracker .ct-pill-green { background: #e6f6ec; color: #23703f; }
+.crm-tracker .ct-pill-red { background: #fde9e8; color: #b8382a; }
+.crm-tracker .ct-pill-orange { background: #fff0e0; color: #b05f12; }
+.crm-tracker .ct-pill-blue { background: #e8f1fd; color: #2c64b3; }
+.crm-tracker .ct-pill-grey { background: #f0f1f3; color: #6b7480; }
+.crm-tracker .ct-bar-cell { position: relative; display: block; min-width: 70px; }
+.crm-tracker .ct-databar { position: absolute; left: 0; top: 1px; bottom: 1px; background: linear-gradient(90deg, #d7e6fb, #e9f1fd); border-radius: 3px; }
+.crm-tracker .ct-bar-val { position: relative; padding-left: 4px; }
+
+/* print / PDF: report only */
+@media print {
+	.navbar, .body-sidebar-container, .body-sidebar, .page-head, .crm-tracker .ct-bar, .crm-tracker .ct-help, .crm-tracker .ct-alert-btn, .crm-tracker .ct-actions, .crm-tracker .ct-act { display: none !important; }
+	.crm-tracker .ct-scroll { max-height: none !important; overflow: visible !important; }
+	.crm-tracker .ct-chart-card, .crm-tracker .ct-card, .crm-tracker .ct-tile { break-inside: avoid; }
+	.crm-tracker .ct-charts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.page-container, .layout-main-section { margin: 0 !important; padding: 0 !important; }
+}
+
+/* drill-down: everything clickable shows it */
+.crm-tracker .ct-block tr.ct-drillable td { cursor: pointer; }
+.crm-tracker .ct-block tr.ct-drillable:hover td { box-shadow: inset 0 -1px 0 #4c8ce4; }
+.crm-tracker .ct-block tr.ct-drillable:hover td:first-child { color: #2c64b3; text-decoration: underline; }
+.crm-tracker a.ct-drill-link { color: #2c64b3; cursor: pointer; }
+.crm-tracker a.ct-drill-link:hover { text-decoration: underline; }
+.crm-tracker .ct-chart-drill .pie-path, .crm-tracker .ct-chart-drill .donut-path, .crm-tracker .ct-chart-drill path.bar, .crm-tracker .ct-chart-drill .legend-dot, .crm-tracker .ct-chart-drill text, .crm-tracker .ct-chart-drill .donut-legend-hit { cursor: pointer; }
+.crm-tracker .ct-chart-drill path.bar:hover, .crm-tracker .ct-chart-drill .pie-path:hover, .crm-tracker .ct-chart-drill .donut-path:hover { opacity: 0.8; }
+.crm-tracker .ct-click-hint { float: right; font-weight: 400; color: var(--ct-muted); font-size: 10.5px; }
+.crm-tracker .ct-drill-chip { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; background: #eef5fe; border: 1px solid #cfe0f7; color: #2c64b3; border-radius: var(--border-radius-md, 8px); padding: 6px 10px; margin-bottom: 8px; font-size: var(--text-sm, 13px); }
+.crm-tracker .ct-drill-chip span { flex: 1; }
