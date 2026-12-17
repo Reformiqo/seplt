@@ -178,6 +178,13 @@ def opportunity_defaults(doc, method=None):
 		mapping = {"custom_default_incoterm": "incoterm", "payment_terms": "payment_terms_template", "custom_priority": "custom_priority"}
 	src_meta = frappe.get_meta(doc.opportunity_from)
 	mapping = {s: t for s, t in mapping.items() if src_meta.has_field(s) and doc.meta.has_field(t)}
+	# a new Opportunity gets the system default country (India); use the customer's
+	if doc.is_new() and src_meta.has_field("country") and doc.meta.has_field("country"):
+		party_country = frappe.db.get_value(doc.opportunity_from, doc.party_name, "country")
+		if party_country and doc.country != party_country and (
+			not doc.country or doc.country == frappe.db.get_default("country")
+		):
+			doc.country = party_country
 	if not mapping:
 		return
 	currency_field = "custom_default_currency" if doc.opportunity_from == "Lead" else "default_currency"

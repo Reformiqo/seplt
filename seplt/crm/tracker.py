@@ -137,8 +137,8 @@ class Block:
 			self.rows.append({"measure": measure, DOMESTIC: 0, EXPORT: 0, "fmt": fmt, "highlight": highlight})
 		return self.rows[self._index[measure]]
 
-	def add(self, measure, market, value=1, fmt=None):
-		r = self.row(measure, fmt)
+	def add(self, measure, market, value=1, fmt=None, highlight=None):
+		r = self.row(measure, fmt, highlight)
 		r[market] = flt(r[market]) + flt(value)
 
 	def set(self, measure, dom, exp, total=None, fmt=None, highlight=None):
@@ -152,7 +152,10 @@ class Block:
 		for r in self.rows:
 			r = dict(r)
 			if "total" not in r:
-				r["total"] = (flt(r[DOMESTIC]) + flt(r[EXPORT])) if r[DOMESTIC] is not None else None
+				# a percentage cannot be added up across markets
+				r["total"] = None if r.get("fmt") == "Percent" else (
+					(flt(r[DOMESTIC]) + flt(r[EXPORT])) if r[DOMESTIC] is not None else None
+				)
 			rows.append(r)
 		if total_row:
 			rows.append({"measure": "Total", DOMESTIC: sum(flt(r[DOMESTIC]) for r in rows), EXPORT: sum(flt(r[EXPORT]) for r in rows),
@@ -583,7 +586,7 @@ def inquiry_row(data, o, last_party=None, last_opp=None):
 		"party": o.party[1],
 		"party_name": data.party_label(o.party),
 		"market": o.market,
-		"country": o.country or data.party_country(o.party),
+		"country": data.party_country(o.party) or o.country,
 		"item_code": first.get("item_code"),
 		"item_name": first.get("item_name"),
 		"more_items": max(len(o.lines) - 1, 0),
@@ -1046,6 +1049,9 @@ def report_weekly(data, f):
 		("Follow-ups overdue at week end", *[len([r for r in overdue if r.market == m]) for m in (DOMESTIC, EXPORT)], None),
 	]
 	act = activity_block("Week at a Glance", events, new_inq, extra)
+	for r in act.rows:
+		if r["measure"] == "Call connect rate (%)":
+			r["total"] = round(100.0 * len(conn) / len(calls), 1) if calls else None
 	reqs = _filtered(data.requests(), f.market)
 	missed = len([1 for p in data.parties() if _market_ok(data.r.party_market(p), f.market)]) - len({e.party for e in events})
 	return {
@@ -1154,8 +1160,6 @@ def report_monthly(data, f):
 	for r in act.rows:
 		if r["measure"].startswith("Conversion rate"):
 			r["total"] = round(100.0 * len(won) / len(month_inq), 1) if month_inq else None
-		if r["measure"] == "Call connect rate (%)":
-			pass
 	reqs = _filtered(data.requests(), f.market)
 	return {
 		"title": f"Monthly MIS - {fd.strftime('%B %Y')}",
