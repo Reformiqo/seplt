@@ -657,127 +657,128 @@
    "color": "Blue",
    "doc_view": "",
    "label": "Open CRM Tracker",
-   "link_to": "crm-tracker-sheet",
-   "type": "Page"
+   "link_to": null,
+   "type": "URL",
+   "url": "/desk/crm/crm-tracker-sheet/inquiries"
   },
   {
    "color": "Green",
    "doc_view": "",
    "label": "Log Interaction",
    "type": "URL",
-   "url": "/app/crm-tracker-sheet?action=log"
+   "url": "/desk/crm/crm-tracker-sheet/communications?action=log"
   },
   {
    "color": "Green",
    "doc_view": "",
    "label": "New Inquiry",
    "type": "URL",
-   "url": "/app/crm-tracker-sheet?tab=inquiries&action=inquiry"
+   "url": "/desk/crm/crm-tracker-sheet/inquiries?action=inquiry"
   },
   {
    "color": "Green",
    "doc_view": "",
    "label": "New Customer Request",
    "type": "URL",
-   "url": "/app/crm-tracker-sheet?tab=requests&action=request"
+   "url": "/desk/crm/crm-tracker-sheet/requests?action=request"
   },
   {
    "color": "Green",
    "doc_view": "",
    "label": "New Customer / Lead",
    "type": "URL",
-   "url": "/app/crm-tracker-sheet?tab=customers&action=customer"
+   "url": "/desk/crm/crm-tracker-sheet/customers?action=customer"
   },
   {
    "color": "Orange",
    "doc_view": "",
    "label": "Follow-ups Due",
    "type": "URL",
-   "url": "/app/crm-tracker-sheet?tab=followups"
+   "url": "/desk/crm/crm-tracker-sheet/followups"
   },
   {
    "color": "Grey",
    "doc_view": "",
    "label": "Inquiry Tracker",
    "type": "URL",
-   "url": "/app/crm-tracker-sheet?tab=inquiries"
+   "url": "/desk/crm/crm-tracker-sheet/inquiries"
   },
   {
    "color": "Grey",
    "doc_view": "",
    "label": "Communication Log",
    "type": "URL",
-   "url": "/app/crm-tracker-sheet?tab=communications"
+   "url": "/desk/crm/crm-tracker-sheet/communications"
   },
   {
    "color": "Grey",
    "doc_view": "",
    "label": "Request & Response",
    "type": "URL",
-   "url": "/app/crm-tracker-sheet?tab=requests"
+   "url": "/desk/crm/crm-tracker-sheet/requests"
   },
   {
    "color": "Grey",
    "doc_view": "",
    "label": "Customer Master",
    "type": "URL",
-   "url": "/app/crm-tracker-sheet?tab=customers"
+   "url": "/desk/crm/crm-tracker-sheet/customers"
   },
   {
    "color": "Grey",
    "doc_view": "",
    "label": "Product Master",
    "type": "URL",
-   "url": "/app/crm-tracker-sheet?tab=products"
+   "url": "/desk/crm/crm-tracker-sheet/products"
   },
   {
    "color": "Grey",
    "doc_view": "",
    "label": "Customer 360",
    "type": "URL",
-   "url": "/app/crm-tracker-sheet?tab=customer_360"
+   "url": "/desk/crm/crm-tracker-sheet/customer_360"
   },
   {
    "color": "Purple",
    "doc_view": "",
    "label": "CRM Dashboard",
    "type": "URL",
-   "url": "/app/crm-tracker-sheet?tab=dashboard"
+   "url": "/desk/crm/crm-tracker-sheet/dashboard"
   },
   {
    "color": "Purple",
    "doc_view": "",
    "label": "Daily Report",
    "type": "URL",
-   "url": "/app/crm-tracker-sheet?tab=daily"
+   "url": "/desk/crm/crm-tracker-sheet/daily"
   },
   {
    "color": "Purple",
    "doc_view": "",
    "label": "Weekly Report",
    "type": "URL",
-   "url": "/app/crm-tracker-sheet?tab=weekly"
+   "url": "/desk/crm/crm-tracker-sheet/weekly"
   },
   {
    "color": "Purple",
    "doc_view": "",
    "label": "Monthly MIS",
    "type": "URL",
-   "url": "/app/crm-tracker-sheet?tab=monthly"
+   "url": "/desk/crm/crm-tracker-sheet/monthly"
   },
   {
    "color": "Purple",
    "doc_view": "",
    "label": "Product Summary",
    "type": "URL",
-   "url": "/app/crm-tracker-sheet?tab=product_summary"
+   "url": "/desk/crm/crm-tracker-sheet/product_summary"
   },
   {
    "color": "Purple",
    "doc_view": "",
    "label": "Customer Summary",
    "type": "URL",
-   "url": "/app/crm-tracker-sheet?tab=customer_summary"
+   "url": "/desk/crm/crm-tracker-sheet/customer_summary"
   }
  ],
  "standard": 1,

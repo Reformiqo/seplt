@@ -133,18 +133,24 @@ standard documents, so nothing is stored twice.
 
 | Excel sheet | ERPNext source | Where to work |
 |---|---|---|
-| Customer Master | Lead / Customer (+ Contact) | Sheet tab *Customer Master* |
+| Customer Master | Lead / Customer (+ Contact) | *Customer Master* |
 | Product Master | Item (custom CRM product fields, *In Scope*) | *Product Master* |
 | Inquiry Tracker | Opportunity + Opportunity Item | *Inquiry Tracker* (inline edit) |
 | Communication Log | Event (Communication Type, Contact, Next Action, Next Follow-up) + emails | *Communication Log* / **Log Interaction** |
 | Request & Response | Issue (Received/Responded via, Committed Date, Reply Summary, target days per Issue Type) | *Request & Response* / **Mark Responded** |
 | Follow-ups | Opportunity next follow-up + open ToDos | *Follow-ups Due* |
-| Dashboard, Daily, Weekly, Monthly MIS, Product Summary, Customer Summary, Customer Drill-Down | calculated live | report tabs, Domestic / Export / Total layout |
+| Dashboard, Daily, Weekly, Monthly MIS, Product Summary, Customer Summary, Customer Drill-Down | calculated live | *CRM Tracker Reports*, Domestic / Export / Total layout |
 
-* Page: `/app/crm-tracker-sheet` (Sales User, Sales Manager, Support Team, System Manager).
+* Navigation: the sheets are two sections of the **CRM** module's left sidebar, right under Customer:
+  *CRM Tracker* (the six data-entry sheets) and *CRM Tracker Reports* (the seven reports). Each opens
+  `/desk/crm/crm-tracker-sheet/<sheet>`, e.g. `.../inquiries`, `.../weekly`. The sections are added to
+  the site layer of ERPNext's CRM sidebar by `seplt.crm.sidebar.install` (after_migrate, idempotent),
+  so an ERPNext update does not remove them; a System Manager can still rearrange or hide them with
+  the sidebar's *Edit* for everyone.
+* Page: `crm-tracker-sheet` (Sales User, Sales Manager, Support Team, System Manager).
   Yellow cells are editable (click, change, Enter); blue cells are calculated; red rows need attention.
 * Workspace: **CRM Tracker** (`/app/crm-tracker`) replaces the earlier *Sona CRM* workspace,
-  with shortcuts that open the page on a given tab or straight into a dialog.
+  with shortcuts that open a given sheet or go straight into a dialog.
 * Automation (`seplt/crm/automation.py`): logging an interaction creates/moves the follow-up ToDo and
   updates the inquiry's last contact, next follow-up and next action; submitting a Quotation logs
   *Quotation Sent* / *Proforma Invoice Sent*; submitting a Sample Issue stock entry linked to an inquiry

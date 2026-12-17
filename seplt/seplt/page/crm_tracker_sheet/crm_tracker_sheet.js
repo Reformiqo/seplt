@@ -8,12 +8,22 @@ const API = "seplt.crm.tracker.";
 frappe.pages["crm-tracker-sheet"].on_page_load = function (wrapper) {
 	const page = frappe.ui.make_app_page({ parent: wrapper, title: __("CRM Tracker"), single_column: true });
 	wrapper.crm_tracker = new CRMTracker(page, wrapper);
+	frappe.pages["crm-tracker-sheet"].crm_tracker = wrapper.crm_tracker;
 };
 
 frappe.pages["crm-tracker-sheet"].on_page_show = function (wrapper) {
 	const t = wrapper.crm_tracker;
 	if (t && t.ready) t.apply_route();
 };
+
+// The sheets are opened from the CRM sidebar (CRM Tracker / CRM Tracker Reports), one route
+// each: /desk/crm-tracker-sheet/<sheet>. Moving between them stays on this page, so follow the
+// route here as well as on page show.
+frappe.router.on("change", () => {
+	if (frappe.get_route()[0] !== "crm-tracker-sheet") return;
+	const t = frappe.pages["crm-tracker-sheet"].crm_tracker;
+	if (t && t.ready) t.apply_route();
+});
 
 const SHEETS = [
 	{ key: "inquiries", label: __("Inquiry Tracker"), kind: "grid", icon: "📋" },
@@ -54,15 +64,9 @@ class CRMTracker {
 	// ------------------------------------------------------------------ layout
 	make_layout() {
 		this.page.main.addClass("crm-tracker");
-		this.$tabs = $(`<div class="ct-tabs"></div>`).appendTo(this.page.main);
 		this.$bar = $(`<div class="ct-bar"></div>`).appendTo(this.page.main);
 		this.$help = $(`<div class="ct-help"></div>`).appendTo(this.page.main);
 		this.$body = $(`<div class="ct-body"></div>`).appendTo(this.page.main);
-		SHEETS.forEach((s) => {
-			$(`<button class="ct-tab" data-key="${s.key}"><span>${s.icon}</span> ${s.label}</button>`)
-				.appendTo(this.$tabs)
-				.on("click", () => this.show(s.key));
-		});
 		this.page.set_primary_action(__("Log Interaction"), () => this.dialog_log({}), "add");
 		this.page.add_inner_button(__("New Inquiry"), () => this.dialog_inquiry({}));
 		this.page.add_inner_button(__("New Customer Request"), () => this.dialog_request({}));
@@ -133,17 +137,31 @@ class CRMTracker {
 		const opts = frappe.route_options || {};
 		frappe.route_options = null;
 		if (opts.party) this.filters.party_key = `${opts.party_type || "Lead"}::${opts.party}`;
-		const tab = opts.tab && SHEETS.find((s) => s.key === opts.tab) ? opts.tab : this.sheet;
-		this.show(tab);
+		const known = (k) => k && SHEETS.some((s) => s.key === k);
+		const sub = frappe.get_route()[1];
+		const tab = known(sub) ? sub : known(opts.tab) ? opts.tab : sub ? this.sheet : "inquiries";
+		// on_page_show and the router both fire for one navigation: draw once
+		const now = Date.now();
+		const same = tab === this.sheet && this.last_apply && now - this.last_apply < 500;
+		this.last_apply = now;
+		if (!same || !this.shown) this.show(tab);
+		this.shown = true;
 		if (opts.action === "log") this.dialog_log({});
 		if (opts.action === "inquiry") this.dialog_inquiry({});
 		if (opts.action === "request") this.dialog_request({});
 		if (opts.action === "customer") this.dialog_party();
 	}
 
+	// open another sheet through its route, so the CRM sidebar highlights it
+	go(key) {
+		frappe.set_route("crm-tracker-sheet", key);
+	}
+
 	show(key) {
 		this.sheet = key;
-		this.$tabs.find(".ct-tab").removeClass("active").filter(`[data-key="${key}"]`).addClass("active");
+		const def = SHEETS.find((s) => s.key === key);
+		this.page.set_title(def.label);
+		frappe.utils.set_title(def.label);
 		const vis = (sel, on) => this.$bar.find(sel).toggle(!!on);
 		vis(".ct-date", ["daily", "weekly", "monthly", "followups"].includes(key));
 		vis(".ct-range", key === "communications");
@@ -515,7 +533,7 @@ class CRMTracker {
 				frappe.call({ method: API + "new_inquiry", args: { values: v }, freeze: true }).then((r) => {
 					d.hide();
 					frappe.show_alert({ message: __("Inquiry {0} created", [r.message.name]), indicator: "green" });
-					if (this.sheet !== "inquiries") this.show("inquiries"); else this.refresh();
+					if (this.sheet !== "inquiries") this.go("inquiries"); else this.refresh();
 				});
 			},
 		});
@@ -698,7 +716,7 @@ const ACTIONS = {
 			frappe.model.open_mapped_doc({ method: "erpnext.crm.doctype.opportunity.opportunity.make_quotation", source_name: r.name });
 		});
 	},
-	open360: (t, r) => { t.filters.party_key = `${r.party_type}::${r.party}`; t.show("customer_360"); },
+	open360: (t, r) => { t.filters.party_key = `${r.party_type}::${r.party}`; t.go("customer_360"); },
 	open_opp: (t, r) => open_form("Opportunity", r.name || r.opportunity),
 	open_party: (t, r) => open_form(r.party_type, r.party),
 	open_event: (t, r) => open_form(r.doctype || "Event", r.name),

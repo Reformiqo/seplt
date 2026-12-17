@@ -17,11 +17,6 @@
 }
 
 /* sheet tabs – like ERPNext form tabs */
-.crm-tracker .ct-tabs { display: flex; flex-wrap: wrap; gap: 2px 18px; border-bottom: 1px solid var(--ct-border); margin-bottom: 10px; padding: 0 4px; }
-.crm-tracker .ct-tab { border: none; background: none; padding: 8px 0 7px; font-size: var(--text-sm, 13px); color: var(--ct-muted); border-bottom: 2px solid transparent; margin-bottom: -1px; border-radius: 0; }
-.crm-tracker .ct-tab > span { display: none; }
-.crm-tracker .ct-tab:hover { color: var(--ct-text); }
-.crm-tracker .ct-tab.active { color: var(--ct-text); font-weight: 500; border-bottom-color: var(--ct-text); }
 
 /* filter bar – like the list view filter area */
 .crm-tracker .ct-bar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; padding: 10px 12px; background: var(--fg-color, #fff); border: 1px solid var(--ct-border); border-radius: var(--border-radius-md, 8px); margin-bottom: 6px; }
