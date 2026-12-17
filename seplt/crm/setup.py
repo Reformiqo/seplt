@@ -41,7 +41,7 @@ SALES_STAGES = [
 	"Sample Requested", "Sample Dispatched", "Sample Under Evaluation", "Sample Approved",
 	"Quotation Requested", "Quotation Under Preparation", "Quotation Submitted",
 	"Proforma Invoice Sent", "Negotiation / Price Discussion", "On Hold - Customer Side",
-	"No Requirement at Present",
+	"No Requirement at Present", "Sample Under Evaluation at Sona QC",
 ]
 DEFAULT_SALES_STAGE = "New Inquiry"
 
@@ -374,6 +374,15 @@ def setup_general_item():
 def setup_issue_masters():
 	created = sum(ensure("Issue Priority", name) for name in ISSUE_PRIORITIES)
 	created += sum(ensure("Issue Type", name) for name in ISSUE_TYPES)
+	# calendar-day targets for the CRM Tracker verdict (Lists sheet, columns R/S);
+	# only filled where empty so a changed target is kept
+	if frappe.get_meta("Issue Type").has_field("custom_target_response_days"):
+		for days, issue_types in SLA_TARGETS.items():
+			for issue_type in issue_types:
+				if frappe.db.exists("Issue Type", issue_type) and not frappe.db.get_value(
+					"Issue Type", issue_type, "custom_target_response_days"
+				):
+					frappe.db.set_value("Issue Type", issue_type, "custom_target_response_days", days)
 	return created
 
 

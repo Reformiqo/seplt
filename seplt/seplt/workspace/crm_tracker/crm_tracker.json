@@ -33,8 +33,8 @@
    "label": "Quoted Value Trend"
   }
  ],
- "content": "[{\"id\": \"h1\", \"type\": \"header\", \"data\": {\"text\": \"\\u003cspan class=\\\"h4\\\"\\u003e\\u003cb\\u003eSona CRM\\u003c/b\\u003e\\u003c/span\\u003e\", \"col\": 12}}, {\"id\": \"nc0\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Open Inquiries\", \"col\": 3}}, {\"id\": \"nc1\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Open Inquiry Value\", \"col\": 3}}, {\"id\": \"nc2\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Follow-ups Due Today\", \"col\": 3}}, {\"id\": \"nc3\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Overdue Follow-ups\", \"col\": 3}}, {\"id\": \"nc4\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Open Customer Requests\", \"col\": 3}}, {\"id\": \"nc5\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Overdue Customer Requests\", \"col\": 3}}, {\"id\": \"nc6\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"New Leads This Month\", \"col\": 3}}, {\"id\": \"nc7\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Quoted Value This Month\", \"col\": 3}}, {\"id\": \"h2\", \"type\": \"header\", \"data\": {\"text\": \"\\u003cspan class=\\\"h4\\\"\\u003e\\u003cb\\u003eQuick Access\\u003c/b\\u003e\\u003c/span\\u003e\", \"col\": 12}}, {\"id\": \"sc0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Lead\", \"col\": 3}}, {\"id\": \"sc1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Opportunity\", \"col\": 3}}, {\"id\": \"sc2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Prospect\", \"col\": 3}}, {\"id\": \"sc3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Customer\", \"col\": 3}}, {\"id\": \"sc4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Event\", \"col\": 3}}, {\"id\": \"sc5\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"ToDo\", \"col\": 3}}, {\"id\": \"sc6\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Issue\", \"col\": 3}}, {\"id\": \"sc7\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Quotation\", \"col\": 3}}, {\"id\": \"sc8\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Daily Follow-up Report\", \"col\": 3}}, {\"id\": \"sc9\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Customer Activity Summary\", \"col\": 3}}, {\"id\": \"h3\", \"type\": \"header\", \"data\": {\"text\": \"\\u003cspan class=\\\"h4\\\"\\u003e\\u003cb\\u003ePipeline &amp; Activity\\u003c/b\\u003e\\u003c/span\\u003e\", \"col\": 12}}, {\"id\": \"ch0\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Inquiries by Sales Stage\", \"col\": 6}}, {\"id\": \"ch1\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Activity by Channel\", \"col\": 6}}, {\"id\": \"ch2\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Inquiries by Item Group\", \"col\": 6}}, {\"id\": \"ch3\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Open Requests by Type\", \"col\": 6}}, {\"id\": \"ch4\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Open Inquiries by Territory\", \"col\": 6}}, {\"id\": \"ch5\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Request Response Status\", \"col\": 6}}, {\"id\": \"ch6\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Inquiries Trend\", \"col\": 12}}, {\"id\": \"ch7\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Quoted Value Trend\", \"col\": 12}}, {\"id\": \"h4\", \"type\": \"header\", \"data\": {\"text\": \"\\u003cspan class=\\\"h4\\\"\\u003e\\u003cb\\u003eReports &amp; Masters\\u003c/b\\u003e\\u003c/span\\u003e\", \"col\": 12}}, {\"id\": \"cd0\", \"type\": \"card\", \"data\": {\"card_name\": \"Pipeline\", \"col\": 4}}, {\"id\": \"cd1\", \"type\": \"card\", \"data\": {\"card_name\": \"Activities & Requests\", \"col\": 4}}, {\"id\": \"cd2\", \"type\": \"card\", \"data\": {\"card_name\": \"CRM MIS Reports\", \"col\": 4}}, {\"id\": \"cd3\", \"type\": \"card\", \"data\": {\"card_name\": \"Standard CRM Reports\", \"col\": 4}}, {\"id\": \"cd4\", \"type\": \"card\", \"data\": {\"card_name\": \"Selling & Support Reports\", \"col\": 4}}, {\"id\": \"cd5\", \"type\": \"card\", \"data\": {\"card_name\": \"Masters & Settings\", \"col\": 4}}]",
- "creation": "2026-12-10 11:38:45.422742",
+ "content": "[{\"id\": \"h0\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>CRM Tracker</b> \\u2013 enter, update and track everything from one screen</span>\", \"col\": 12}}, {\"id\": \"s0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Open CRM Tracker\", \"col\": 3}}, {\"id\": \"s1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Log Interaction\", \"col\": 3}}, {\"id\": \"s2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"New Inquiry\", \"col\": 3}}, {\"id\": \"s3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"New Customer Request\", \"col\": 3}}, {\"id\": \"s4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"New Customer / Lead\", \"col\": 3}}, {\"id\": \"s5\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Follow-ups Due\", \"col\": 3}}, {\"id\": \"s6\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Inquiry Tracker\", \"col\": 2}}, {\"id\": \"s7\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Communication Log\", \"col\": 2}}, {\"id\": \"s8\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Request & Response\", \"col\": 2}}, {\"id\": \"s9\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Customer Master\", \"col\": 2}}, {\"id\": \"s10\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Product Master\", \"col\": 2}}, {\"id\": \"s11\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Customer 360\", \"col\": 2}}, {\"id\": \"h0b\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Reports (Excel layout)</b></span>\", \"col\": 12}}, {\"id\": \"r0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"CRM Dashboard\", \"col\": 2}}, {\"id\": \"r1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Daily Report\", \"col\": 2}}, {\"id\": \"r2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Weekly Report\", \"col\": 2}}, {\"id\": \"r3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Monthly MIS\", \"col\": 2}}, {\"id\": \"r4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Product Summary\", \"col\": 2}}, {\"id\": \"r5\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Customer Summary\", \"col\": 2}}, {\"id\": \"hk\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Key Numbers</b></span>\", \"col\": 12}}, {\"id\": \"nc0\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Open Inquiries\", \"col\": 3}}, {\"id\": \"nc1\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Open Inquiry Value\", \"col\": 3}}, {\"id\": \"nc2\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Follow-ups Due Today\", \"col\": 3}}, {\"id\": \"nc3\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Overdue Follow-ups\", \"col\": 3}}, {\"id\": \"nc4\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Open Customer Requests\", \"col\": 3}}, {\"id\": \"nc5\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Overdue Customer Requests\", \"col\": 3}}, {\"id\": \"nc6\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"New Leads This Month\", \"col\": 3}}, {\"id\": \"nc7\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Quoted Value This Month\", \"col\": 3}}, {\"id\": \"h3\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Pipeline &amp; Activity</b></span>\", \"col\": 12}}, {\"id\": \"ch0\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Inquiries by Sales Stage\", \"col\": 6}}, {\"id\": \"ch1\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Activity by Channel\", \"col\": 6}}, {\"id\": \"ch2\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Inquiries by Item Group\", \"col\": 6}}, {\"id\": \"ch3\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Open Requests by Type\", \"col\": 6}}, {\"id\": \"ch4\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Open Inquiries by Territory\", \"col\": 6}}, {\"id\": \"ch5\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Request Response Status\", \"col\": 6}}, {\"id\": \"ch6\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Inquiries Trend\", \"col\": 12}}, {\"id\": \"ch7\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Quoted Value Trend\", \"col\": 12}}, {\"id\": \"h4\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Reports &amp; Masters</b></span>\", \"col\": 12}}, {\"id\": \"cd0\", \"type\": \"card\", \"data\": {\"card_name\": \"Pipeline\", \"col\": 4}}, {\"id\": \"cd1\", \"type\": \"card\", \"data\": {\"card_name\": \"Activities & Requests\", \"col\": 4}}, {\"id\": \"cd2\", \"type\": \"card\", \"data\": {\"card_name\": \"CRM MIS Reports\", \"col\": 4}}, {\"id\": \"cd3\", \"type\": \"card\", \"data\": {\"card_name\": \"Standard CRM Reports\", \"col\": 4}}, {\"id\": \"cd4\", \"type\": \"card\", \"data\": {\"card_name\": \"Selling & Support Reports\", \"col\": 4}}, {\"id\": \"cd5\", \"type\": \"card\", \"data\": {\"card_name\": \"Masters & Settings\", \"col\": 4}}]",
+ "creation": "2026-12-17 10:00:00.000000",
  "custom_blocks": [],
  "docstatus": 0,
  "doctype": "Workspace",
@@ -43,7 +43,7 @@
  "idx": 0,
  "indicator_color": "",
  "is_hidden": 0,
- "label": "Sona CRM",
+ "label": "CRM Tracker",
  "link_type": "DocType",
  "links": [
   {
@@ -595,10 +595,10 @@
    "type": "Link"
   }
  ],
- "modified": "2026-12-10 11:38:45.422742",
+ "modified": "2026-12-17 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "Seplt",
- "name": "Sona CRM",
+ "name": "CRM Tracker",
  "number_cards": [
   {
    "label": "Open Inquiries",
@@ -645,85 +645,142 @@
    "role": "Sales Manager"
   },
   {
+   "role": "Support Team"
+  },
+  {
    "role": "System Manager"
   }
  ],
- "sequence_id": 10.0,
+ "sequence_id": 9.0,
  "shortcuts": [
   {
-   "color": "Grey",
-   "doc_view": "List",
-   "label": "Lead",
-   "link_to": "Lead",
-   "type": "DocType"
+   "color": "Blue",
+   "doc_view": "",
+   "label": "Open CRM Tracker",
+   "link_to": "crm-tracker-sheet",
+   "type": "Page"
   },
   {
-   "color": "Grey",
-   "doc_view": "List",
-   "label": "Opportunity",
-   "link_to": "Opportunity",
-   "type": "DocType"
+   "color": "Green",
+   "doc_view": "",
+   "label": "Log Interaction",
+   "type": "URL",
+   "url": "/app/crm-tracker-sheet?action=log"
   },
   {
-   "color": "Grey",
-   "doc_view": "List",
-   "label": "Prospect",
-   "link_to": "Prospect",
-   "type": "DocType"
+   "color": "Green",
+   "doc_view": "",
+   "label": "New Inquiry",
+   "type": "URL",
+   "url": "/app/crm-tracker-sheet?tab=inquiries&action=inquiry"
   },
   {
-   "color": "Grey",
-   "doc_view": "List",
-   "label": "Customer",
-   "link_to": "Customer",
-   "type": "DocType"
+   "color": "Green",
+   "doc_view": "",
+   "label": "New Customer Request",
+   "type": "URL",
+   "url": "/app/crm-tracker-sheet?tab=requests&action=request"
   },
   {
-   "color": "Grey",
-   "doc_view": "Calendar",
-   "label": "Event",
-   "link_to": "Event",
-   "type": "DocType"
+   "color": "Green",
+   "doc_view": "",
+   "label": "New Customer / Lead",
+   "type": "URL",
+   "url": "/app/crm-tracker-sheet?tab=customers&action=customer"
   },
   {
-   "color": "Grey",
-   "doc_view": "List",
-   "label": "ToDo",
-   "link_to": "ToDo",
-   "type": "DocType"
-  },
-  {
-   "color": "Grey",
-   "doc_view": "List",
-   "label": "Issue",
-   "link_to": "Issue",
-   "type": "DocType"
-  },
-  {
-   "color": "Grey",
-   "doc_view": "List",
-   "label": "Quotation",
-   "link_to": "Quotation",
-   "type": "DocType"
+   "color": "Orange",
+   "doc_view": "",
+   "label": "Follow-ups Due",
+   "type": "URL",
+   "url": "/app/crm-tracker-sheet?tab=followups"
   },
   {
    "color": "Grey",
    "doc_view": "",
-   "label": "Daily Follow-up Report",
-   "link_to": "Daily Follow-up Report",
-   "report_ref_doctype": "Opportunity",
-   "type": "Report"
+   "label": "Inquiry Tracker",
+   "type": "URL",
+   "url": "/app/crm-tracker-sheet?tab=inquiries"
   },
   {
    "color": "Grey",
    "doc_view": "",
-   "label": "Customer Activity Summary",
-   "link_to": "Customer Activity Summary",
-   "report_ref_doctype": "Lead",
-   "type": "Report"
+   "label": "Communication Log",
+   "type": "URL",
+   "url": "/app/crm-tracker-sheet?tab=communications"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "",
+   "label": "Request & Response",
+   "type": "URL",
+   "url": "/app/crm-tracker-sheet?tab=requests"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "",
+   "label": "Customer Master",
+   "type": "URL",
+   "url": "/app/crm-tracker-sheet?tab=customers"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "",
+   "label": "Product Master",
+   "type": "URL",
+   "url": "/app/crm-tracker-sheet?tab=products"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "",
+   "label": "Customer 360",
+   "type": "URL",
+   "url": "/app/crm-tracker-sheet?tab=customer_360"
+  },
+  {
+   "color": "Purple",
+   "doc_view": "",
+   "label": "CRM Dashboard",
+   "type": "URL",
+   "url": "/app/crm-tracker-sheet?tab=dashboard"
+  },
+  {
+   "color": "Purple",
+   "doc_view": "",
+   "label": "Daily Report",
+   "type": "URL",
+   "url": "/app/crm-tracker-sheet?tab=daily"
+  },
+  {
+   "color": "Purple",
+   "doc_view": "",
+   "label": "Weekly Report",
+   "type": "URL",
+   "url": "/app/crm-tracker-sheet?tab=weekly"
+  },
+  {
+   "color": "Purple",
+   "doc_view": "",
+   "label": "Monthly MIS",
+   "type": "URL",
+   "url": "/app/crm-tracker-sheet?tab=monthly"
+  },
+  {
+   "color": "Purple",
+   "doc_view": "",
+   "label": "Product Summary",
+   "type": "URL",
+   "url": "/app/crm-tracker-sheet?tab=product_summary"
+  },
+  {
+   "color": "Purple",
+   "doc_view": "",
+   "label": "Customer Summary",
+   "type": "URL",
+   "url": "/app/crm-tracker-sheet?tab=customer_summary"
   }
  ],
  "standard": 1,
- "title": "Sona CRM",
+ "title": "CRM Tracker",
  "type": "Workspace"
 }

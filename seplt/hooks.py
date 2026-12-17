@@ -174,6 +174,8 @@ doc_events = {
 		"before_validate": "seplt.overrides.india_compliance_taxes.apply",
 		"validate": "seplt.seplt.validations.manufacture_guard.check_rate_sanity",
 		"before_submit": "seplt.seplt.validations.manufacture_guard.check_consumption",
+		# CRM Tracker: a Sample Issue against an inquiry is logged as "Sample Dispatched"
+		"on_submit": "seplt.crm.automation.stock_entry_on_submit",
 	},
 	"Subcontracting Order": {
 		"before_validate": "seplt.overrides.india_compliance_taxes.apply",
@@ -192,8 +194,19 @@ doc_events = {
 		),
 	},
 	"Opportunity": {
+		# Customer Master defaults (currency, incoterm, payment terms, priority).
+		"before_validate": "seplt.crm.automation.opportunity_defaults",
 		# Opportunity Amount defaults from the item total (CRM reports).
 		"validate": "seplt.crm.opportunity.set_amount_from_items",
+	},
+	# CRM Tracker: interaction -> follow-up ToDo, inquiry last contact / next follow-up
+	"Event": {
+		"validate": "seplt.crm.automation.event_validate",
+		"on_update": "seplt.crm.automation.event_on_update",
+	},
+	# CRM Tracker: sending a quotation is logged in the communication log
+	"Quotation": {
+		"on_submit": "seplt.crm.automation.quotation_on_submit",
 	},
 }
 

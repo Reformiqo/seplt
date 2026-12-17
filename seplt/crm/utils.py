@@ -37,13 +37,19 @@ def channel_group(channel):
 	channel = (channel or "").lower()
 	if channel.startswith("call"):
 		return "Calls"
-	if channel in ("whatsapp", "sms"):
+	if channel.startswith("whatsapp") or channel.startswith("sms"):
 		return "Messages"
-	if channel in ("personal visit", "virtual meeting", "exhibition", "meeting"):
+	if channel.startswith("personal visit") or channel in ("virtual meeting", "meeting") or channel.startswith("exhibition"):
 		return "Meetings & Visits"
 	if channel.startswith("sample"):
 		return "Samples"
-	if channel.startswith("email") or channel.startswith("document") or channel == "sent/received email":
+	if (
+		channel.startswith("email")
+		or channel.startswith("document")
+		or channel == "sent/received email"
+		or channel.endswith("shared")
+		or channel.endswith("sent")
+	):
 		return "Email & Documents"
 	return "Other"
 
