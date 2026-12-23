@@ -35,6 +35,8 @@ doctype_js = {
     "Production Plan" : "public/js/production_plan.js",
     # Allocate Sales Order advances on draft invoices only (SO1-I151).
     "Sales Invoice" : "public/js/sales_invoice.js",
+    # Preview Changes button and Auto Changed indicator.
+    "BOM" : "public/js/bom.js",
 }
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
@@ -168,6 +170,10 @@ override_doctype_class = {
 # assignment silently replaces the first — that is how the Stock Entry guards
 # below were disabled once already.
 doc_events = {
+	"BOM": {
+		# Keeps Change Source out of the user's hands -- see overrides/bom.py.
+		"before_validate": "seplt.overrides.bom.set_change_source",
+	},
 	"Stock Entry": {
 		# Installs the India Compliance relaxation — see india_compliance_taxes.py.
 		# before_validate, because frappe runs that event for every app before it
