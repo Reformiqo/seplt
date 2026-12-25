@@ -9,6 +9,7 @@ seplt sites, and guarded on migrate.
 """
 
 import datetime
+from importlib import import_module
 from unittest.mock import patch
 
 import frappe
@@ -18,13 +19,20 @@ from frappe.utils import flt, get_datetime
 from seplt.overrides import production_planning_report as override
 from seplt.overrides.production_planning_report import (
 	FIELDNAME,
+	ORDER_FIELDS,
+	ORDER_LINE,
 	REPORT_NAME,
+	RM_LINE,
+	STOCK_LINE,
 	add_actual_qty,
 	apply,
 	assert_patch_targets,
+	enable_total_row,
+	fill_order_details,
 	filter_orders,
 	get_actual_qty,
 	get_script,
+	set_totals,
 )
 
 REPORT_FILTERS = {
@@ -329,3 +337,203 @@ class TestGetScript(IntegrationTestCase):
 			frappe.override_whitelisted_method("frappe.desk.query_report.get_script"),
 			"seplt.overrides.production_planning_report.get_script",
 		)
+
+
+def report_row(**values):
+	"""A row as ERPNext's report builds one: get_args() defaults, then the update."""
+	row = frappe._dict(
+		work_order="",
+		sales_order="",
+		production_item="",
+		production_item_name="",
+		qty_to_manufacture="",
+		produced_qty="",
+	)
+	row.update(values)
+	return row
+
+
+def so_rows():
+	"""Two Sales Order lines as the report returns them: order columns on each line's first row only."""
+	first = {
+		"name": "SO-1",
+		"production_item": "FG-A",
+		"production_item_name": "Tube A",
+		"for_warehouse": "FG - S",
+		"qty_to_manufacture": 100.0,
+		"available_qty": 10.0,
+		"delivery_date": datetime.date(2026, 12, 20),
+	}
+	second = dict(
+		first,
+		name="SO-2",
+		production_item="FG-B",
+		production_item_name="Tube B",
+		qty_to_manufacture=50.0,
+		available_qty=0.0,
+	)
+	return [
+		report_row(**first, item_code="RM-1", raw_material_name="Slug", warehouse="Stores - S", required_qty=90),
+		report_row(item_code="RM-2", raw_material_name="Cap", warehouse="Stores - S", required_qty=180),
+		report_row(**second, item_code="RM-1", raw_material_name="Slug", warehouse="Stores - S", required_qty=50),
+		# RM-2 of SO-2 picked from two warehouses (Raw Material Warehouse filter): two rows, one requirement
+		report_row(item_code="RM-2", raw_material_name="Cap", warehouse="Stores A - S", required_qty=100),
+		report_row(item_code="RM-2", raw_material_name="Cap", warehouse="Stores B - S", required_qty=100),
+	]
+
+
+class TestFillOrderDetails(IntegrationTestCase):
+	"""SO1-I169: every raw-material row shows its order, and carries the keys the Total row counts by."""
+
+	def test_every_row_shows_its_orders_columns(self):
+		data = so_rows()
+		fill_order_details(data)
+
+		for index, order in ((1, "SO-1"), (3, "SO-2"), (4, "SO-2")):
+			row = data[index]
+			self.assertEqual(row.name, order)
+			expected = data[0] if order == "SO-1" else data[2]
+			for field in ("production_item", "production_item_name", "for_warehouse", "delivery_date"):
+				self.assertEqual(row[field], expected[field], f"{field} on row {index}")
+			self.assertEqual(row.qty_to_manufacture, expected.qty_to_manufacture)
+			self.assertEqual(row.available_qty, expected.available_qty)
+
+	def test_raw_material_columns_are_left_alone(self):
+		data = so_rows()
+		fill_order_details(data)
+		self.assertEqual(data[1].item_code, "RM-2")
+		self.assertEqual(data[1].warehouse, "Stores - S")
+		self.assertEqual(data[1].required_qty, 180)
+
+	def test_order_line_and_raw_material_keys(self):
+		data = so_rows()
+		fill_order_details(data)
+		self.assertEqual([row[ORDER_LINE] for row in data], [1, 1, 2, 2, 2])
+		# the two warehouse rows of SO-2's RM-2 are one raw material
+		self.assertEqual([row[RM_LINE] for row in data], [1, 2, 3, 4, 4])
+
+	def test_same_raw_material_in_the_next_order_is_a_new_line(self):
+		data = [
+			report_row(name="SO-1", item_code="RM-1", required_qty=5),
+			report_row(name="SO-2", item_code="RM-1", required_qty=7),
+		]
+		fill_order_details(data)
+		self.assertEqual([row[RM_LINE] for row in data], [1, 2])
+
+	def test_only_fields_the_order_row_has_are_copied(self):
+		"""A Work Order row has planned_start_date, not delivery_date: none is invented."""
+		data = [
+			report_row(name="WO-1", planned_start_date="2026-12-20 08:00:00", item_code="RM-1"),
+			report_row(item_code="RM-2"),
+		]
+		fill_order_details(data)
+		self.assertEqual(data[1].planned_start_date, "2026-12-20 08:00:00")
+		self.assertNotIn("delivery_date", data[1])
+
+	def test_empty_report(self):
+		data = []
+		fill_order_details(data)
+		self.assertEqual(data, [])
+
+
+class TestOrderDetailsOnInstalledERPNext(IntegrationTestCase):
+	"""The real report, run end to end on this site."""
+
+	def test_no_row_is_left_without_its_order(self):
+		apply()
+		company = frappe.db.get_value("Company", {}, "name")
+		filters = dict(REPORT_FILTERS, company=company)
+		module = import_module(override.REPORT_MODULE)
+		_columns, data = module.execute(filters)
+		for row in data:
+			self.assertTrue(row.get("name"), f"row without an ID: {row}")
+			self.assertTrue(row.get("production_item"), f"row without an Item Code: {row}")
+			self.assertIn(ORDER_LINE, row)
+			self.assertIn(RM_LINE, row)
+
+
+class TestTotalRow(IntegrationTestCase):
+	def test_enable_total_row_turns_it_on_and_is_idempotent(self):
+		frappe.db.set_value("Report", REPORT_NAME, "add_total_row", 0, update_modified=False)
+		modified = frappe.db.get_value("Report", REPORT_NAME, "modified")
+		enable_total_row()
+		enable_total_row()
+		self.assertEqual(frappe.db.get_value("Report", REPORT_NAME, "add_total_row"), 1)
+		self.assertEqual(frappe.db.get_value("Report", REPORT_NAME, "modified"), modified)
+
+	def test_hook_runs_after_migrate(self):
+		self.assertIn(
+			"seplt.overrides.production_planning_report.enable_total_row",
+			frappe.get_hooks("after_migrate", app_name="seplt"),
+		)
+
+	def test_totals_script_is_appended(self):
+		script = get_script(REPORT_NAME)["script"]
+		self.assertIn("columnTotal", script)
+		for fieldname in ("qty_to_manufacture", "available_qty", "required_qty"):
+			self.assertIn(f"{fieldname}:", script)
+
+	def test_order_fields_cover_the_reports_order_columns(self):
+		for fieldname in ("name", "production_item", "production_item_name", "for_warehouse", "delivery_date"):
+			self.assertIn(fieldname, ORDER_FIELDS)
+
+
+TOTAL_COLUMNS = [
+	{"fieldname": "name", "fieldtype": "Link"},
+	{"fieldname": "qty_to_manufacture", "fieldtype": "Float"},
+	{"fieldname": "available_qty", "fieldtype": "Float"},
+	{"fieldname": "required_qty", "fieldtype": "Float"},
+	{"fieldname": "allotted_qty", "fieldtype": "Float"},
+	{"fieldname": FIELDNAME, "fieldtype": "Float"},
+]
+
+
+class TestExportTotalRow(IntegrationTestCase):
+	"""SO1-I169: Excel / CSV export builds its Total row on the server; it must match the grid's."""
+
+	def tagged_rows(self):
+		data = so_rows()
+		fill_order_details(data)
+		for row in data:
+			row[FIELDNAME] = 5.0
+			row[STOCK_LINE] = f"{row.item_code}::{row.warehouse}"
+			row["allotted_qty"] = 1.0
+		return data
+
+	def test_set_totals_counts_each_order_line_and_raw_material_once(self):
+		rows = self.tagged_rows()
+		total_row = ["Total", 0, 0, 0, 0, 0]
+		set_totals(total_row, rows, TOTAL_COLUMNS)
+		# Order Qty 100 + 50, Available 10 + 0, Required 90 + 180 + 50 + 100 (RM-2 of SO-2 once),
+		# Allotted 1 on each of the 5 rows, Actual Qty 5 for each of the 4 item + warehouse pairs
+		self.assertEqual(total_row, ["Total", 150.0, 10.0, 420.0, 5.0, 20.0])
+
+	def test_add_actual_qty_tags_the_stock_line(self):
+		data = [report_row(item_code="RM-1", warehouse="Stores - S")]
+		with patch.object(override, "get_actual_qty", return_value={}):
+			add_actual_qty(report_columns(), data)
+		self.assertEqual(data[0][STOCK_LINE], "RM-1::Stores - S")
+
+	def test_frappes_add_total_row_uses_it_for_this_report(self):
+		from frappe.desk import query_report
+
+		apply()
+		rows = self.tagged_rows()
+		result = query_report.add_total_row(list(rows), TOTAL_COLUMNS)
+		self.assertEqual(result[-1][1:4], [150.0, 10.0, 420.0])
+
+	def test_other_reports_keep_frappes_total(self):
+		from frappe.desk import query_report
+
+		apply()
+		rows = [{"name": "A", "qty": 2.0}, {"name": "B", "qty": 3.0}]
+		columns = [{"fieldname": "name", "fieldtype": "Data"}, {"fieldname": "qty", "fieldtype": "Float"}]
+		result = query_report.add_total_row(rows, columns)
+		self.assertEqual(result[-1][1], 5.0)
+
+	def test_apply_patches_frappes_add_total_row(self):
+		from frappe.desk import query_report
+
+		apply()
+		self.assertIs(query_report.add_total_row, override._add_total_row)
+		self.assertNotEqual(override._ORIGINALS["add_total_row"].__module__, override.__name__)
