@@ -100,6 +100,8 @@ after_migrate = [
 	# Same for the Actual Qty column on ERPNext's Production Planning Report
 	# (SO1-I148): fails the migrate if the report class it patches has moved.
 	"seplt.overrides.production_planning_report.assert_patch_targets",
+	# Turns on the Total row of that report (SO1-I169). Idempotent.
+	"seplt.overrides.production_planning_report.enable_total_row",
 	# CRM Tracker sheets as two sections of the CRM module's left sidebar
 	# (site layer of the standard sidebar). Idempotent.
 	"seplt.crm.sidebar.install",
